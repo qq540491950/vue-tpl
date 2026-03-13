@@ -1,8 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-import { ElCard, ElButton, ElButtonGroup, ElMessage, ElTag, ElDivider } from 'element-plus'
-import { Viewer, Cartesian3, ImageryLayer, OpenStreetMapImageryProvider } from 'cesium'
+import {
+  Cartesian2,
+  Cartesian3,
+  Color,
+  ImageryLayer,
+  LabelStyle,
+  OpenStreetMapImageryProvider,
+  Viewer
+} from 'cesium'
 import 'cesium/Build/Cesium/Widgets/widgets.css'
+import { ElButton, ElButtonGroup, ElDivider, ElMessage, ElTag } from 'element-plus'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 const mapContainer = ref<HTMLDivElement | null>(null)
 let viewer: Viewer | null = null
@@ -11,9 +19,11 @@ onMounted(async () => {
   if (!mapContainer.value) return
 
   viewer = new Viewer(mapContainer.value, {
-    baseLayer: new ImageryLayer(new OpenStreetMapImageryProvider({
-      url: 'https://tile.openstreetmap.org/',
-    })),
+    baseLayer: new ImageryLayer(
+      new OpenStreetMapImageryProvider({
+        url: 'https://tile.openstreetmap.org/'
+      })
+    ),
     timeline: false,
     animation: false,
     baseLayerPicker: false,
@@ -21,7 +31,7 @@ onMounted(async () => {
     homeButton: true,
     sceneModePicker: true,
     navigationHelpButton: false,
-    fullscreenButton: false,
+    fullscreenButton: false
   })
 })
 
@@ -33,7 +43,7 @@ onUnmounted(() => {
 function flyToBeijing() {
   viewer?.camera.flyTo({
     destination: Cartesian3.fromDegrees(116.4, 39.9, 1000000),
-    duration: 2,
+    duration: 2
   })
   ElMessage.success('飞往北京')
 }
@@ -41,7 +51,7 @@ function flyToBeijing() {
 function flyToShanghai() {
   viewer?.camera.flyTo({
     destination: Cartesian3.fromDegrees(121.47, 31.23, 1000000),
-    duration: 2,
+    duration: 2
   })
   ElMessage.success('飞往上海')
 }
@@ -49,7 +59,7 @@ function flyToShanghai() {
 function flyToWorld() {
   viewer?.camera.flyTo({
     destination: Cartesian3.fromDegrees(105, 35, 15000000),
-    duration: 2,
+    duration: 2
   })
   ElMessage.info('返回全球视角')
 }
@@ -62,19 +72,19 @@ function addPoint() {
     billboard: undefined,
     point: {
       pixelSize: 12,
-      color: { red: 1, green: 0.2, blue: 0.2, alpha: 1 } as any,
-      outlineColor: { red: 1, green: 1, blue: 1, alpha: 1 } as any,
-      outlineWidth: 2,
+      color: new Color(1, 0.2, 0.2, 1),
+      outlineColor: new Color(1, 1, 1, 1),
+      outlineWidth: 2
     },
     label: {
       text: '北京',
       font: '14px sans-serif',
-      fillColor: { red: 1, green: 1, blue: 1, alpha: 1 } as any,
-      outlineColor: { red: 0, green: 0, blue: 0, alpha: 1 } as any,
+      fillColor: new Color(1, 1, 1, 1),
+      outlineColor: new Color(0, 0, 0, 1),
       outlineWidth: 2,
-      style: 2 as any,
-      pixelOffset: { x: 0, y: -24 } as any,
-    },
+      style: LabelStyle.FILL_AND_OUTLINE,
+      pixelOffset: new Cartesian2(0, -24)
+    }
   })
   ElMessage.success('已添加北京标注')
 }

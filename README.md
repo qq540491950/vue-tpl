@@ -11,7 +11,7 @@
 | UI 组件库 | Element Plus（手动按需导入） |
 | CSS 引擎 | UnoCSS（presetUno + presetAttributify） |
 | 状态管理 | Pinia |
-| 路由 | Vue Router |
+| 路由 | Vue Router（Hash 模式） |
 | HTTP 请求 | Axios |
 | 地图 | Cesium |
 | CSS 预处理 | Sass |
@@ -32,8 +32,7 @@ src/
 │   └── counter.ts        # Pinia 示例 store
 ├── views/
 │   ├── HomeView.vue      # Element Plus 组件示例页
-│   ├── MapView.vue       # Cesium 地图示例页
-│   └── AboutView.vue     # 关于页
+│   └── MapView.vue       # Cesium 地图示例页
 ├── App.vue
 └── main.ts
 ```
