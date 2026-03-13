@@ -1,73 +1,88 @@
 # vue-tpl
 
-This template should help get you started developing with Vue 3 in Vite.
+基于 Vue 3 + TypeScript + Vite 的前端项目模板，集成了常用工具链与示例页面。
 
-## Recommended IDE Setup
+## 技术栈
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+| 类别 | 技术 |
+|------|------|
+| 框架 | Vue 3 + TypeScript |
+| 构建工具 | Vite |
+| UI 组件库 | Element Plus（手动按需导入） |
+| CSS 引擎 | UnoCSS（presetUno + presetAttributify） |
+| 状态管理 | Pinia |
+| 路由 | Vue Router |
+| HTTP 请求 | Axios |
+| 地图 | Cesium |
+| CSS 预处理 | Sass |
+| 单元测试 | Vitest |
+| E2E 测试 | Playwright |
+| 代码规范 | ESLint + OXLint + Prettier |
 
-## Recommended Browser Setup
+## 项目结构
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+```
+src/
+├── assets/
+│   └── base.css          # 全局基础样式（html/body/#app 全屏无滚动）
+├── components/           # 公共组件
+├── router/
+│   └── index.ts          # 路由配置
+├── stores/
+│   └── counter.ts        # Pinia 示例 store
+├── views/
+│   ├── HomeView.vue      # Element Plus 组件示例页
+│   ├── MapView.vue       # Cesium 地图示例页
+│   └── AboutView.vue     # 关于页
+├── App.vue
+└── main.ts
+```
 
-## Type Support for `.vue` Imports in TS
+## 开发约定
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+- Element Plus 组件**手动按需导入**，CSS 在 `main.ts` 一次性全量引入
+- 样式统一使用 **UnoCSS 类名**，不使用内联 `style`
+- 不使用自动导入插件，保持代码可读性
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## 快速开始
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### 开发模式
 
 ```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+### 构建生产版本
 
 ```sh
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+### 单元测试
 
 ```sh
 npm run test:unit
 ```
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+### E2E 测试
 
 ```sh
-# Install browsers for the first run
+# 首次运行需安装浏览器
 npx playwright install
 
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
 npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+### 代码检查
 
 ```sh
 npm run lint
 ```
+
+## IDE 推荐
+
+[VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar)

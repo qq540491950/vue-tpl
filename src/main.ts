@@ -1,4 +1,7 @@
-import './assets/main.css'
+import '@unocss/reset/tailwind.css'
+import 'virtual:uno.css'
+import 'element-plus/dist/index.css'
+import '@/assets/base.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
